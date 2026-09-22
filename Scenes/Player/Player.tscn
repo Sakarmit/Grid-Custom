@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cwubmittbcl7o"]
+
+[ext_resource type="Script" uid="uid://c68keue5yoxt" path="res://Scenes/Player/player.gd" id="1_3qydi"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3qydi"]
+radius = 0.001
+
+[sub_resource type="GDScript" id="GDScript_awq8s"]
+resource_name = "fps"
+script/source = "extends Label
+
+func _process(_delta: float) -> void:
+	text = \"FPS: \" + str(Engine.get_frames_per_second())
+"
+
+[node name="Player" type="CharacterBody3D" unique_id=315714060]
+collision_layer = 3
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_3qydi")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1174487631]
+fov = 60.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1136005296]
+shape = SubResource("SphereShape3D_3qydi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1572185323]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=414580163]
+offset_right = 40.0
+offset_bottom = 23.0
+script = SubResource("GDScript_awq8s")

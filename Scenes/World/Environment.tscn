@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://rbwpnijcp6nx"]
+
+[ext_resource type="Script" uid="uid://duhwqpdugi0r8" path="res://Scenes/World/environment.gd" id="1_6ttxw"]
+[ext_resource type="Material" uid="uid://dkv1tg2yeh5oc" path="res://Assets/Environment/BasePlane.tres" id="2_ig408"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig408"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ig408"]
+size = Vector2(1, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_6ttxw"]
+plane = Plane(0, -1, 0, 0)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m573f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_shyp7"]
+sky_material = SubResource("ProceduralSkyMaterial_m573f")
+
+[sub_resource type="Environment" id="Environment_8i6p3"]
+background_mode = 2
+background_energy_multiplier = 1.5
+sky = SubResource("Sky_shyp7")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywl8d"]
+albedo_color = Color(0.99998516, 0.3235078, 0.26444387, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_5hil2"]
+material = SubResource("StandardMaterial3D_ywl8d")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="MultiMesh" id="MultiMesh_rh1o5"]
+mesh = SubResource("QuadMesh_5hil2")
+
+[node name="Environment" type="Node3D" unique_id=1822497220 node_paths=PackedStringArray("floorCollision", "floorMesh")]
+script = ExtResource("1_6ttxw")
+floorCollision = NodePath("Floor/CollisionShape3D")
+floorMesh = NodePath("Floor/CollisionShape3D/MeshInstance3D")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=141727553]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1416817917]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=150989960]
+shape = SubResource("BoxShape3D_ig408")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/CollisionShape3D" unique_id=608610121]
+material_override = ExtResource("2_ig408")
+mesh = SubResource("PlaneMesh_ig408")
+
+[node name="Walls" type="Node" parent="." unique_id=517551720]
+
+[node name="HeightLimit" type="StaticBody3D" parent="." unique_id=339079351]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeightLimit" unique_id=479889559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
+shape = SubResource("WorldBoundaryShape3D_6ttxw")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1803725087]
+environment = SubResource("Environment_8i6p3")
+
+[node name="MovementMarkers" type="MultiMeshInstance3D" parent="." unique_id=1063641076]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.002, 0)
+multimesh = SubResource("MultiMesh_rh1o5")
+
+[connection signal="input_event" from="Floor" to="." method="_on_floor_input_event"]

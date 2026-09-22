@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://vqkxdii2uaoo"]
+
+[ext_resource type="Script" uid="uid://dvv3k55e4fb4o" path="res://Scenes/World/Pieces/interactivePiece.gd" id="1_fb8cn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3hfss"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_fb8cn"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:owner_id")
+properties/1/spawn = true
+properties/1/replication_mode = 0
+properties/2/path = NodePath(".:type_data")
+properties/2/spawn = true
+properties/2/replication_mode = 0
+
+[node name="InteractivePiece" type="StaticBody3D" unique_id=900490606]
+script = ExtResource("1_fb8cn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1959241519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_3hfss")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=485694185]
+replication_config = SubResource("SceneReplicationConfig_fb8cn")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

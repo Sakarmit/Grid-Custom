@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dkv1tg2yeh5oc"]
+
+[ext_resource type="Shader" uid="uid://dll628cqprhn2" path="res://Assets/Environment/BasePlane.gdshader" id="1_crivq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_crivq")
+shader_parameter/squares_x = 20
+shader_parameter/squares_y = 20
