@@ -94,8 +94,9 @@ func move(pos: Vector2i):
 			GameManager.board.grid.get(pos).queue_free()
 	
 	position = Vector3(pos.x, 0, pos.y)
-	update_grid.rpc(originalPos, pos, self)
+	update_grid.rpc(originalPos, pos, name)
 
 @rpc("authority", "call_local", "reliable")
-func update_grid(oldPos: Vector2i, newPos: Vector2i, node: Node):
+func update_grid(oldPos: Vector2i, newPos: Vector2i, node_name: StringName):
+	var node = get_node(NodePath("../" + node_name))
 	GameManager.board.move_piece(oldPos, newPos, node)

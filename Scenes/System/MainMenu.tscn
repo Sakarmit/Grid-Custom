@@ -13,25 +13,25 @@ script = ExtResource("1_klld0")
 
 [node name="TextEdit" type="TextEdit" parent="." unique_id=726259202]
 layout_mode = 0
-offset_left = 422.0
+offset_left = 384.0
 offset_top = 112.0
-offset_right = 810.0
+offset_right = 772.0
 offset_bottom = 265.0
 text = "This is a test text"
 
 [node name="StartButton" type="Button" parent="." unique_id=1556944972]
 layout_mode = 0
-offset_left = 427.0
+offset_left = 384.0
 offset_top = 289.0
-offset_right = 575.0
+offset_right = 532.0
 offset_bottom = 437.0
 text = "Start Server"
 
 [node name="JoinButton" type="Button" parent="." unique_id=1787005575]
 layout_mode = 0
-offset_left = 662.0
+offset_left = 624.0
 offset_top = 289.0
-offset_right = 810.0
+offset_right = 772.0
 offset_bottom = 437.0
 text = "Join Server"
 

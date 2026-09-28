@@ -1,5 +1,6 @@
 extends Node
 
+var game_fullscreen: bool = false
 var game_started: bool = false
 
 var environment: Node3D = null
@@ -17,9 +18,17 @@ func start_game() -> void:
 	game_started = true
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not game_started:
-		return
 	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_F11:
+			# Dev Note: Embedded window only supports Windowed mode.
+			if (game_fullscreen):
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+				game_fullscreen = false
+			else:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+				game_fullscreen = true
+		if not game_started:
+			return
 		if event.keycode == KEY_T:
 			var type = GameData.game_pieces_loaded.keys().pick_random()
 			request_spawn_piece.rpc(type, Vector2(0,0))
