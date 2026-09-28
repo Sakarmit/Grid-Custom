@@ -26,15 +26,6 @@ func _ready() -> void:
 	LobbyManager.player_disconnected.connect(delete_player)
 	show_player(multiplayer.get_unique_id(), local_player)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_H:
-			var random = randi()
-			show_player(random, {
-				"name": "Guest_" + str(random),
-				"color": Color(randf(), randf(), randf())
-			})
-
 func _on_player_name_field_text_submitted(new_text: String) -> void:
 	var cleanText = new_text.strip_edges()
 	if (not cleanText): #If whitespace only
