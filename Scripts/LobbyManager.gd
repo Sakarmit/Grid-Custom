@@ -10,11 +10,11 @@ const PORT = 7000
 const DEFAULT_SERVER_IP = "127.0.0.1"
 const MAX_CONNECTIONS = 20
 
-var players = {}
+var players: Dictionary = {}
 
 var local_player_info = {
 	"name": "Host",
-	"color": Color(randf(), randf(), randf())
+	"color": GameData.generate_distinct_color(0)
 }
 
 var LobbyScene = "res://Scenes/System/LobbyMenu.tscn"
@@ -52,11 +52,15 @@ func join_game(address = ""):
 # IF self new player still send data to all others
 func _on_player_connected(id):
 	_register_player.rpc_id(id, local_player_info)
+	if multiplayer.is_server():
+		pass
 
 @rpc("any_peer", "reliable")
 func _register_player(new_player_info):
 	var new_player_id = multiplayer.get_remote_sender_id()
 	players[new_player_id] = new_player_info
+	if (multiplayer.is_server()):
+		players[new_player_id]["ready_state"] = false
 	player_connected.emit(new_player_id, new_player_info)
 
 func _on_player_disconnected(id):

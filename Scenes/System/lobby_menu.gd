@@ -62,12 +62,16 @@ func show_player(id, player):
 		"ready": false
 	}
 	unready_count += 1
+	if (multiplayer.is_server() and id != 1):
+		player_starting_info.rpc_id(id, {
+			"color": GameData.generate_distinct_color(index)
+		})
 
 func delete_player(id):
 	if (lobby_players.has(id)):
 		PlayerList.remove_item(lobby_players[id]["index"])
 		lobby_players.erase(id)
-	
+
 @rpc("any_peer", "call_local", "reliable")
 func update_player_name(new_name:String):
 	var player_id = multiplayer.get_remote_sender_id()
@@ -93,6 +97,14 @@ func update_player_state(state: bool):
 			unready_count += (-1 if state else 1)
 			if (unready_count == 0):
 				everyone_ready.rpc()
+
+@rpc("authority")
+func player_starting_info(data: Dictionary):
+	if data.has("color"):
+		var color = data["color"]
+		selected_color = color
+		PlayerColorField.color = color
+		update_player_color.rpc(color)
 
 @rpc("authority", "call_local", "reliable")
 func everyone_ready():

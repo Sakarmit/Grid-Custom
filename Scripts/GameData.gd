@@ -49,3 +49,14 @@ var game_pieces_loaded: Dictionary = {
 		"max_steps": 1
 	}
 }
+
+
+func generate_distinct_color(
+	player_index: int,
+	saturation: float = 0.85,
+	value: float = 0.90
+) -> Color:
+	const GOLDEN_RATIO_CONJUGATE := 0.618033988749895
+	var hue = fposmod(player_index * GOLDEN_RATIO_CONJUGATE, 1.0)
+	
+	return Color.from_hsv(hue, saturation, value)

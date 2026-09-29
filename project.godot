@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-LobbyManager="*uid://bcelmx8468a8m"
 GameData="*uid://dlj1rkrdpqsvq"
+LobbyManager="*uid://bcelmx8468a8m"
 GameManager="*uid://vqe4q43ghe7r"
 
 [display]
