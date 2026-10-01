@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://b5rt2x2r3l670"]
+
+[ext_resource type="Script" uid="uid://bk5032g3aysmp" path="res://Scenes/System/GameLobby/lobby_menu.gd" id="1_82ia7"]
+[ext_resource type="Script" uid="uid://5hkvyrwp4nbk" path="res://Scenes/System/GameLobby/players_tab.gd" id="2_0nedf"]
+
+[node name="LobbyMenu" type="Control" unique_id=1840202201]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_82ia7")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=842621601]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 1144.0
+offset_bottom = 640.0
+current_tab = 0
+tab_1/title = "Game Settings"
+tab_1/hidden = true
+
+[node name="Players" type="Control" parent="TabContainer" unique_id=1835994661]
+layout_mode = 2
+script = ExtResource("2_0nedf")
+metadata/_tab_index = 0
+
+[node name="ReadyButton" type="Button" parent="TabContainer/Players" unique_id=816974908]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 49.0
+offset_right = 1104.0
+offset_bottom = 113.0
+toggle_mode = true
+text = "Ready"
+
+[node name="PlayerList" type="ItemList" parent="TabContainer/Players" unique_id=2031787180]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 145.0
+offset_right = 1104.0
+offset_bottom = 569.0
+theme_override_font_sizes/font_size = 20
+max_columns = 3
+fixed_column_width = 334
+
+[node name="PlayerNameField" type="LineEdit" parent="TabContainer/Players" unique_id=1579499387]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 49.0
+offset_right = 488.0
+offset_bottom = 113.0
+theme_override_font_sizes/font_size = 20
+editable = false
+
+[node name="LabelName" type="Label" parent="TabContainer/Players/PlayerNameField" unique_id=491425790]
+layout_mode = 0
+offset_top = -40.0
+offset_right = 101.0
+offset_bottom = 5.0
+theme_override_font_sizes/font_size = 32
+text = "Name:"
+
+[node name="PlayerColorField" type="ColorPickerButton" parent="TabContainer/Players" unique_id=1253443184]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 49.0
+offset_right = 976.0
+offset_bottom = 113.0
+disabled = true
+edit_alpha = false
+edit_intensity = false
+
+[node name="LabelColor" type="Label" parent="TabContainer/Players/PlayerColorField" unique_id=517698610]
+layout_mode = 0
+offset_top = -40.0
+offset_right = 95.0
+offset_bottom = 5.0
+theme_override_font_sizes/font_size = 32
+text = "Color:"
+
+[node name="CanModifyNameCheckBox" type="CheckBox" parent="TabContainer/Players" unique_id=1565303710]
+visible = false
+layout_mode = 0
+offset_left = 451.00003
+offset_top = 15.0
+offset_right = 475.00003
+offset_bottom = 39.0
+scale = Vector2(1.5, 1.5)
+button_pressed = true
+
+[node name="CanModifyLabel" type="Label" parent="TabContainer/Players/CanModifyNameCheckBox" unique_id=342185351]
+layout_mode = 0
+offset_left = -152.66669
+offset_top = -4.0000005
+offset_right = 3.333313
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 16
+text = "Can players modify?"
+vertical_alignment = 1
+
+[node name="CanModifyColorCheckBox" type="CheckBox" parent="TabContainer/Players" unique_id=1110722700]
+visible = false
+layout_mode = 0
+offset_left = 940.00006
+offset_top = 17.0
+offset_right = 964.00006
+offset_bottom = 41.0
+scale = Vector2(1.5, 1.5)
+button_pressed = true
+
+[node name="CanModifyLabel" type="Label" parent="TabContainer/Players/CanModifyColorCheckBox" unique_id=1450805961]
+layout_mode = 0
+offset_left = -152.66669
+offset_top = -4.0000005
+offset_right = 3.333313
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 16
+text = "Can players modify?"
+vertical_alignment = 1
+
+[node name="GameSettings" type="Control" parent="TabContainer" unique_id=1175934676]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "Game Settings"
+
+[connection signal="pressed" from="TabContainer/Players/ReadyButton" to="." method="_on_ready_button_pressed"]
+[connection signal="toggled" from="TabContainer/Players/ReadyButton" to="." method="_on_ready_button_toggled"]
+[connection signal="focus_exited" from="TabContainer/Players/PlayerNameField" to="TabContainer/Players" method="_on_player_name_field_focus_exited"]
+[connection signal="text_submitted" from="TabContainer/Players/PlayerNameField" to="TabContainer/Players" method="_on_player_name_field_text_submitted"]
+[connection signal="color_changed" from="TabContainer/Players/PlayerColorField" to="TabContainer/Players" method="_on_player_color_field_color_changed"]
+[connection signal="popup_closed" from="TabContainer/Players/PlayerColorField" to="TabContainer/Players" method="_on_player_color_field_popup_closed"]
+[connection signal="toggled" from="TabContainer/Players/CanModifyNameCheckBox" to="TabContainer/Players" method="_on_can_modify_name_check_box_toggled"]
+[connection signal="toggled" from="TabContainer/Players/CanModifyColorCheckBox" to="TabContainer/Players" method="_on_can_modify_color_check_box_toggled"]

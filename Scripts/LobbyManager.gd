@@ -17,7 +17,7 @@ var local_player_info = {
 	"color": GameData.generate_distinct_color(0)
 }
 
-var LobbyScene = "res://Scenes/System/LobbyMenu.tscn"
+var LobbyScene = "res://Scenes/System/GameLobby/LobbyMenu.tscn"
 var MainMenu = "res://Scenes/System/MainMenu.tscn"
 
 func _ready():
