@@ -149,10 +149,6 @@ func give_player_info(data: Dictionary):
 	if data.has("player_can_change_color"):
 		PlayerColorField.disabled = not data["player_can_change_color"]
 
-@rpc("authority", "call_local", "reliable")
-func everyone_ready():
-	get_tree().change_scene_to_file(GameScene)
-
 #region Checkboxes
 func _on_can_modify_name_check_box_toggled(toggled_on: bool) -> void:
 	if (multiplayer.is_server()):
@@ -163,4 +159,13 @@ func _on_can_modify_color_check_box_toggled(toggled_on: bool) -> void:
 	if (multiplayer.is_server()):
 		player_can_change_color = toggled_on
 		give_player_info.rpc({"player_can_change_color": toggled_on})
+#endregion
+
+#region Readiness
+func _on_ready_button_pressed() -> void:
+	pass # Replace with function body.
+
+@rpc("authority", "call_local", "reliable")
+func everyone_ready():
+	get_tree().change_scene_to_file(GameScene)
 #endregion

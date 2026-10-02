@@ -93,11 +93,12 @@ button_pressed = true
 
 [node name="CanModifyLabel" type="Label" parent="TabContainer/Players/CanModifyNameCheckBox" unique_id=342185351]
 layout_mode = 0
-offset_left = -152.66669
-offset_top = -4.0000005
-offset_right = 3.333313
-offset_bottom = 28.0
-theme_override_font_sizes/font_size = 16
+offset_left = -154.66675
+offset_top = 0.66667175
+offset_right = 155.33325
+offset_bottom = 45.66667
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 32
 text = "Can players modify?"
 vertical_alignment = 1
 
@@ -111,13 +112,14 @@ offset_bottom = 41.0
 scale = Vector2(1.5, 1.5)
 button_pressed = true
 
-[node name="CanModifyLabel" type="Label" parent="TabContainer/Players/CanModifyColorCheckBox" unique_id=1450805961]
+[node name="CanModifyLabel" type="Label" parent="TabContainer/Players/CanModifyColorCheckBox" unique_id=855856058]
 layout_mode = 0
-offset_left = -152.66669
-offset_top = -4.0000005
-offset_right = 3.333313
-offset_bottom = 28.0
-theme_override_font_sizes/font_size = 16
+offset_left = -154.66675
+offset_top = 0.66667175
+offset_right = 155.33325
+offset_bottom = 45.66667
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 32
 text = "Can players modify?"
 vertical_alignment = 1
 
@@ -127,8 +129,8 @@ layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "Game Settings"
 
-[connection signal="pressed" from="TabContainer/Players/ReadyButton" to="." method="_on_ready_button_pressed"]
-[connection signal="toggled" from="TabContainer/Players/ReadyButton" to="." method="_on_ready_button_toggled"]
+[connection signal="pressed" from="TabContainer/Players/ReadyButton" to="TabContainer/Players" method="_on_ready_button_pressed"]
+[connection signal="toggled" from="TabContainer/Players/ReadyButton" to="TabContainer/Players" method="_on_ready_button_toggled"]
 [connection signal="focus_exited" from="TabContainer/Players/PlayerNameField" to="TabContainer/Players" method="_on_player_name_field_focus_exited"]
 [connection signal="text_submitted" from="TabContainer/Players/PlayerNameField" to="TabContainer/Players" method="_on_player_name_field_text_submitted"]
 [connection signal="color_changed" from="TabContainer/Players/PlayerColorField" to="TabContainer/Players" method="_on_player_color_field_color_changed"]
