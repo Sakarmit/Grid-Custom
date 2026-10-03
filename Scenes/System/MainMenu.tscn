@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dcxria8e4riwt"]
 
 [ext_resource type="Script" uid="uid://i4ywidx7opgf" path="res://Scenes/System/main_menu.gd" id="1_klld0"]
+[ext_resource type="Texture2D" uid="uid://0gijp3bdor61" path="res://Assets/MainMenu/Title.png" id="2_x2beu"]
 
 [node name="MainMenu" type="Control" unique_id=1213114389]
 layout_mode = 3
@@ -10,14 +11,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_klld0")
-
-[node name="TextEdit" type="TextEdit" parent="." unique_id=726259202]
-layout_mode = 0
-offset_left = 384.0
-offset_top = 112.0
-offset_right = 772.0
-offset_bottom = 265.0
-text = "This is a test text"
 
 [node name="StartButton" type="Button" parent="." unique_id=1556944972]
 layout_mode = 0
@@ -34,6 +27,11 @@ offset_top = 289.0
 offset_right = 772.0
 offset_bottom = 437.0
 text = "Join Server"
+
+[node name="Title" type="Sprite2D" parent="." unique_id=1787413488]
+position = Vector2(576, 152)
+scale = Vector2(1.5999999, 1.6)
+texture = ExtResource("2_x2beu")
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="JoinButton" to="." method="_on_join_button_pressed"]

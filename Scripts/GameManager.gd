@@ -7,7 +7,7 @@ var environment: Node3D = null
 var multiplayer_spawner: MultiplayerSpawner = null
 var pieces_container: Node = null
 
-var board: Board = Board.new(20, 20)
+var board: Board = null
 var active_piece: InteractivePiece = null
 var active_movements:  Dictionary[Vector2i, bool] = {}
 

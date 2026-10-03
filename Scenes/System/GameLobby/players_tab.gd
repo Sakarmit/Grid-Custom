@@ -1,6 +1,6 @@
 extends Control
 
-const GameScene = "res://Scenes/System/Game.tscn"
+@onready var lobby_menu: Control = $"../.."
 
 @onready var PlayerNameField: LineEdit = $PlayerNameField
 @onready var PlayerColorField: ColorPickerButton = $PlayerColorField
@@ -132,7 +132,7 @@ func update_player_state(state: bool):
 		if multiplayer.is_server():
 			unready_count += (-1 if state else 1)
 			if (unready_count == 0):
-				everyone_ready.rpc()
+				lobby_menu.everyone_ready()
 #endregion
 
 @rpc("authority")
@@ -159,13 +159,4 @@ func _on_can_modify_color_check_box_toggled(toggled_on: bool) -> void:
 	if (multiplayer.is_server()):
 		player_can_change_color = toggled_on
 		give_player_info.rpc({"player_can_change_color": toggled_on})
-#endregion
-
-#region Readiness
-func _on_ready_button_pressed() -> void:
-	pass # Replace with function body.
-
-@rpc("authority", "call_local", "reliable")
-func everyone_ready():
-	get_tree().change_scene_to_file(GameScene)
 #endregion

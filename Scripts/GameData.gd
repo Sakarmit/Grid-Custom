@@ -50,7 +50,6 @@ var game_pieces_loaded: Dictionary = {
 	}
 }
 
-
 func generate_distinct_color(
 	player_index: int,
 	saturation: float = 0.85,
